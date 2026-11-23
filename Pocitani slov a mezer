@@ -1,16 +1,17 @@
 using System;
 using System.Globalization;
 using System.Security.Cryptography;
-using System.Linq; // Hodí se pro přehlednější hledání
- 
+using System.Linq; // pozdější hledání
+using System.Runtime.InteropServices; // Hodí se pro přehlednější hledání
+
 string puvodniPrijmeni = "Martins Ferreira Pereira De Maghalhaes Mandová";
 string prijmeni = puvodniPrijmeni; // Kopie pro smazání mezer
- 
+
 Console.ForegroundColor = ConsoleColor.Green;
 Console.BackgroundColor = ConsoleColor.Red;
 Console.WriteLine($"Délka příjmení včetně mezer: {puvodniPrijmeni.Length} znaků");
 Console.ResetColor();
- 
+
 // mezery smažeme cyklem  while
 while (prijmeni.Contains(" "))
 {
@@ -20,7 +21,7 @@ Console.BackgroundColor = ConsoleColor.Blue;
 Console.ForegroundColor = ConsoleColor.White;
 Console.WriteLine($"Délka příjmení bez mezer: {prijmeni.Length} znaků");
 Console.ResetColor();
- 
+
 //2 varianta počitani mezer
 int pocetPruchodu = 0;
 int pocetMezer = 0;
@@ -36,14 +37,14 @@ Console.BackgroundColor = ConsoleColor.Blue;
 Console.ForegroundColor = ConsoleColor.White;
 Console.WriteLine($"Pocet znaku bez mezer (2. způsob): {puvodniPrijmeni.Length - pocetMezer} znaku");
 Console.ResetColor();
- 
+
 Console.WriteLine();
- 
+
 string[] slova = puvodniPrijmeni.Split(' ');
- 
+
 string nejkratsi = slova[0];
 string nejdelsi = slova[0];
- 
+
 foreach (string slovo in slova)
 {
     if (slovo.Length < nejkratsi.Length)
@@ -55,12 +56,48 @@ foreach (string slovo in slova)
         nejdelsi = slovo;
     }
 }
- 
+
 Console.BackgroundColor = ConsoleColor.DarkMagenta;
 Console.ForegroundColor = ConsoleColor.Yellow;
 Console.WriteLine($"Nejkratší slovo: '{nejkratsi}' ({nejkratsi.Length} znaků)");
 Console.WriteLine($"Nejdelší slovo: '{nejdelsi}' ({nejdelsi.Length} znaků)");
 Console.ResetColor();
- 
+
 Console.ReadKey();
 Console.Clear();
+
+int pocetSlov = 0;
+foreach (string slovo in slova)
+{
+    if(slovo.Length > 6)
+    {
+        Console.WriteLine(slovo);
+        pocetSlov++;
+    }
+}
+
+Console.ReadKey();
+Console.Clear();
+
+
+string nejdelsiPrijmeni2 = " Pereira Lingua Ferrera Rocha Fyrre Lopes Bonde Silva purvis anderson";
+
+Console.ForegroundColor = ConsoleColor.Green;
+Console.WriteLine(nejdelsiPrijmeni2);
+Console.ResetColor();
+
+Console.WriteLine("taptap");
+Console.ReadKey();
+Console.Clear();
+// "kung fu panda de la Ondrakson";
+string nejdelsiPrijmeni3 = nejdelsiPrijmeni2.Trim();
+
+string[] txtPrijmeni = new string[nejdelsiPrijmeni3.Length];
+
+for (int i = nejdelsiPrijmeni3.Length -1; i >= 0; i--)
+{
+    Console.Write(nejdelsiPrijmeni3[i]);
+    txtPrijmeni[i] = nejdelsiPrijmeni3[i].ToString();
+}
+
+Console.WriteLine(string.Join(' ', txtPrijmeni));
