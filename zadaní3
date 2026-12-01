@@ -1,0 +1,26 @@
+Příprava k testu (30. 11. 2026 – 4. 12. 2026)
+Výstup na obrazovku
+ 
+string pokyn1 = "CONTACT LONDON CONTROL 132.605";
+ ------------------------------------------------------
+1) Zjistěte a vypište počet znaků (Length) řetězce pokyn1.
+ 2) Kolik mezer je v pokyn1 řízení letového provozu pilotům dopravního letadla. Vypište na obrazovku.
+
+
+
+string pokyn2 = "  CLIMB TO FL370      ";
+----------------------------------------------
+1) Odstraňte mezery na začátku a na konci řetězce pokyn2 a výsledek vypište na obrazovku v hranatých závorkách, např. [text].
+2) Spojte řetězec pokyn1 a upravený pokyn2 z úkolu 3, oddělené jednou mezerou, a výsledek vypište na obrazovku.
+3) Rozdělte pokyn1 podle mezer do pole a vypište každý prvek pole na samostatný řádek. Prvek s počtem znaků 7 a více zobrazte v konzoli žlutou barvou písma.
+
+
+
+
+
+Funkce
+ 
+Vytvořte funkci pro výpočet elektrického odporu (VypocitejElOdpor). Funkce bude mít dva vstupní parametry napětí a proud. Oba parametry budou datového typu double. Samotná funkce bude s návratovou hodnotou double. V případě, že proud bude mít hodnotu nula, funkce vypíše text "Proud nesmí být nulový." a příkazem return -1 funkci ukončí
+Funkci otestujte.
+
+ 
