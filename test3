@@ -1,0 +1,59 @@
+
+using System;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        string pokyn1 = "CONTACT LONDON CONTROL 132.605";
+        string pokyn2 = "  CLIMB TO FL370      ";
+
+
+        // 1. Pocet znaku
+        Console.WriteLine(pokyn1.Length);
+
+        // 2. Pocet mezer
+        Console.WriteLine(pokyn1.Count(x => x == ' '));
+
+        // 3. Odstraneni mezer na zacatku a konci
+        string upravenyPokyn2 = pokyn2.Trim();
+        Console.WriteLine("[" + upravenyPokyn2 + "]");
+
+        // 4. Spojeni retezcu
+        Console.WriteLine(pokyn1 + " " + upravenyPokyn2);
+
+        // 5. Rozdeleni podle mezer
+        string[] pole = pokyn1.Split(' ');
+
+        foreach (string prvek in pole)
+        {
+            if (prvek.Length >= 7)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine(prvek);
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine(prvek);
+            }
+        }
+        
+        // 6. Test funkce
+        double odpor = VypocitejElOdpor(12, 2);
+        Console.WriteLine("Elektricky odpor: " + odpor);
+    }
+
+    // Funkce pro vypocet elektrickeho odporu
+    static double VypocitejElOdpor(double napeti, double proud)
+    {
+        if (proud == 0)
+        {
+            Console.WriteLine("Proud nesmí být nulový.");
+            return -1;
+        }
+
+        return napeti / proud;
+    }
+}
